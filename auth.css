@@ -1,0 +1,142 @@
+:root {
+    --coffee-bean: #2E0D14;
+    --almond: #EFE1D5;
+    --dark-bg: #0d0d0d;
+}
+
+* { margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif; 
+}
+
+body {
+    background-color: #000;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-container {
+    width: 900px;
+    height: 550px;
+    display: flex;
+    background-color: #121212;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+    border: 1px solid #222;
+}
+
+.form-section {
+    flex: 1.2;
+    padding: 60px;
+    display: flex;
+    align-items: center;
+}
+
+.form-content { 
+    width: 100%; 
+}
+
+.form-title { 
+    color: #fff; 
+    font-size: 2rem; 
+    font-weight: 800; 
+    }
+
+.red-line {
+    width: 35px; 
+    height: 4px;
+    background-color: var(--almond);
+    margin: 10px 0 30px 0;
+}
+
+.input-box { margin-bottom: 20px; }
+
+.input-box label { 
+    display: block; 
+    font-size: 0.75rem; 
+    color: #888; 
+    margin-bottom: 8px; 
+}
+
+.input-box input {
+    width: 100%; 
+    padding: 14px; 
+    background: #1a1a1a;
+    border: 1px solid #333; 
+    border-radius: 10px;
+    color: white; 
+    outline: none;
+}
+
+.main-btn {
+    width: 100%; 
+    padding: 15px; 
+    background-color: var(--almond);
+    color: var(--coffee-bean);
+     border: none;
+      border-radius: 10px;
+    font-weight: 700;
+     cursor: pointer;
+      transition: 0.3s;
+}
+
+.main-btn:disabled { 
+    opacity: 0.5; 
+    cursor: not-allowed;
+ }
+
+.toggle-p {
+     text-align: center; 
+     margin-top: 25px; 
+     font-size: 0.85rem; 
+     color: #666; 
+    }
+.toggle-p label {
+     color: var(--almond); 
+     cursor: pointer;
+      font-weight: 600; 
+      text-decoration: underline; 
+    }
+
+.info-section {
+    flex: 1; 
+    background-color: var(--coffee-bean);
+    padding: 50px; color: var(--almond);
+    display: flex; 
+    flex-direction: column;
+     justify-content: center;
+}
+
+.text-content h1 { 
+    font-size: 3rem; 
+    line-height: 1.1;
+     margin-bottom: 15px; 
+     font-weight: 800;
+     }
+.text-content p {
+     font-size: 0.9rem;
+      opacity: 0.8; 
+      line-height: 1.6;
+     }
+
+/* Switch Logic */
+.signin-box, .login-text {
+     display: none !important;
+     }
+
+#reg-toggle:checked ~ .main-container .signup-box {
+     display: none !important; 
+    }
+#reg-toggle:checked ~ .main-container .signup-text { 
+    display: none !important; 
+}
+#reg-toggle:checked ~ .main-container .signin-box {
+     display: block !important; 
+    }
+#reg-toggle:checked ~ .main-container .login-text { 
+    display: block !important;
+ }
