@@ -1,21 +1,21 @@
 import supabase from './config.js';
 
-// Elements Selection
+// elements selection
 const signupForm = document.querySelector('.signup-box');
 const loginForm = document.querySelector('.signin-box');
 const toggleCheckbox = document.getElementById('reg-toggle');
 
-// Bootstrap Modal Instance
+// bootstrap modal instance
 const authModal = new bootstrap.Modal(document.getElementById('authModal'));
 
-// Helper function to show Modal instead of Alert
+// helper function to show modal instead of alert
 function showAlert(title, message) {
     document.getElementById('modalTitle').innerText = title;
     document.getElementById('modalMsg').innerText = message;
     authModal.show();
 }
 
-// --- 1. SIGN UP LOGIC ---
+// --sign up ---
 if (signupForm) {
     signupForm.addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -46,8 +46,7 @@ if (signupForm) {
         } else {
             showAlert("Success!", "Account created successfully! Please login now.");
             signupForm.reset();
-            
-            // Switch to Login after closing modal (optional) or immediately
+
             if (toggleCheckbox) toggleCheckbox.checked = true; 
             
             btn.innerText = "REGISTER";
@@ -56,7 +55,7 @@ if (signupForm) {
     });
 }
 
-// --- 2. LOGIN LOGIC ---
+// --- login  ---
 if (loginForm) {
     loginForm.addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -80,7 +79,7 @@ if (loginForm) {
         } else {
             showAlert("Welcome!", "Login successful! Taking you to the main page...");
             
-            // Wait 2 seconds so user can see the success modal
+           
             setTimeout(() => {
                 window.location.href = "main.html";
             }, 2000);

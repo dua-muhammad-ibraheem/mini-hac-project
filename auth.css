@@ -1,142 +1,153 @@
+/* --- 1. THEME VARIABLES --- */
 :root {
     --coffee-bean: #2E0D14;
     --almond: #EFE1D5;
-    --dark-bg: #0d0d0d;
+    --white: #ffffff;
+    --text-muted: #666666;
 }
 
-* { margin: 0; 
-    padding: 0; 
-    box-sizing: border-box; 
-    font-family: 'Poppins', sans-serif; 
-}
+/* --- 2. BASE STYLES --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    background-color: #000;
+    background-color: var(--almond);
+    font-family: 'Poppins', sans-serif;
     height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
 
+/* --- 3. MAIN CONTAINER --- */
 .main-container {
+    background: var(--white);
     width: 900px;
     height: 550px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(46, 13, 20, 0.15);
+    position: relative;
     display: flex;
-    background-color: #121212;
-    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
-    border: 1px solid #222;
 }
 
+/* --- 4. FORM SECTION --- */
 .form-section {
-    flex: 1.2;
-    padding: 60px;
+    width: 50%;
+    height: 100%;
+    position: relative;
+    transition: 0.6s ease-in-out;
+    z-index: 2;
+}
+
+.form-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 50px;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--white);
+    transition: 0.6s ease-in-out;
 }
 
-.form-content { 
-    width: 100%; 
+.form-title {
+    font-weight: 800;
+    color: var(--coffee-bean);
+    font-size: 2rem;
+    margin-bottom: 5px;
 }
-
-.form-title { 
-    color: #fff; 
-    font-size: 2rem; 
-    font-weight: 800; 
-    }
 
 .red-line {
-    width: 35px; 
+    width: 50px;
     height: 4px;
-    background-color: var(--almond);
-    margin: 10px 0 30px 0;
+    background: var(--coffee-bean);
+    margin-bottom: 30px;
 }
 
 .input-box { margin-bottom: 20px; }
-
-.input-box label { 
-    display: block; 
-    font-size: 0.75rem; 
-    color: #888; 
-    margin-bottom: 8px; 
-}
-
+.input-box label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
 .input-box input {
-    width: 100%; 
-    padding: 14px; 
-    background: #1a1a1a;
-    border: 1px solid #333; 
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #eee;
     border-radius: 10px;
-    color: white; 
     outline: none;
 }
 
 .main-btn {
-    width: 100%; 
-    padding: 15px; 
-    background-color: var(--almond);
-    color: var(--coffee-bean);
-     border: none;
-      border-radius: 10px;
+    background: var(--coffee-bean);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
     font-weight: 700;
-     cursor: pointer;
-      transition: 0.3s;
+    cursor: pointer;
 }
 
-.main-btn:disabled { 
-    opacity: 0.5; 
-    cursor: not-allowed;
- }
+.toggle-p { text-align: center; margin-top: 20px; font-size: 0.9rem; color: var(--text-muted); }
+.toggle-p label { color: var(--coffee-bean); font-weight: 700; cursor: pointer; }
 
-.toggle-p {
-     text-align: center; 
-     margin-top: 25px; 
-     font-size: 0.85rem; 
-     color: #666; 
-    }
-.toggle-p label {
-     color: var(--almond); 
-     cursor: pointer;
-      font-weight: 600; 
-      text-decoration: underline; 
-    }
-
+/* --- 5. INFO SECTION --- */
 .info-section {
-    flex: 1; 
-    background-color: var(--coffee-bean);
-    padding: 50px; color: var(--almond);
-    display: flex; 
+    width: 50%;
+    height: 100%;
+    background: var(--coffee-bean);
+    color: var(--almond);
+    display: flex;
     flex-direction: column;
-     justify-content: center;
+    justify-content: center;
+    padding: 50px;
+    position: absolute;
+    /* Initially on the right side */
+    right: 0; 
+    transition: 0.6s ease-in-out;
+    z-index: 3;
 }
 
-.text-content h1 { 
-    font-size: 3rem; 
-    line-height: 1.1;
-     margin-bottom: 15px; 
-     font-weight: 800;
-     }
-.text-content p {
-     font-size: 0.9rem;
-      opacity: 0.8; 
-      line-height: 1.6;
-     }
+.text-content h1 { font-weight: 800; font-size: 2.8rem; line-height: 1.2; margin-bottom: 20px; }
 
-/* Switch Logic */
-.signin-box, .login-text {
-     display: none !important;
-     }
+/* --- 6. DEFAULT STATE: SHOW SIGNUP FIRST --- */
+
+/* Signin box ko hide kar dein start mein */
+.signin-box {
+    opacity: 0;
+    z-index: 1;
+    transform: translateX(100%); /* Move right */
+}
+
+/* Signup box visible rahegi */
+.signup-box {
+    opacity: 1;
+    z-index: 2;
+    transform: translateX(0);
+}
+
+.signup-text { display: block; }
+.login-text { display: none; }
+
+/* --- 7. TOGGLE STATE: SWITCH TO LOGIN --- */
+
+/* Jab checkbox check ho (Login mode) */
+#reg-toggle:checked ~ .main-container .form-section {
+    transform: translateX(100%); /* Forms move to right */
+}
+
+#reg-toggle:checked ~ .main-container .info-section {
+    transform: translateX(-100%); /* Info box moves to left */
+}
 
 #reg-toggle:checked ~ .main-container .signup-box {
-     display: none !important; 
-    }
-#reg-toggle:checked ~ .main-container .signup-text { 
-    display: none !important; 
+    opacity: 0;
+    z-index: 1;
 }
+
 #reg-toggle:checked ~ .main-container .signin-box {
-     display: block !important; 
-    }
-#reg-toggle:checked ~ .main-container .login-text { 
-    display: block !important;
- }
+    opacity: 1;
+    z-index: 2;
+    transform: translateX(0);
+}
+
+#reg-toggle:checked ~ .main-container .signup-text { display: none; }
+#reg-toggle:checked ~ .main-container .login-text { display: block; }
